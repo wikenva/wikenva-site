@@ -109,7 +109,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "author", content: "WIKENVA" },
       { property: "og:site_name", content: "WIKENVA" },
-      { property: "og:locale", content: match.context.lang === "en" ? "en_US" : "fr_FR" },
+      { property: "og:locale", content: match.context.lang === "en" ? "en_US" : match.context.lang === "zh" ? "zh_CN" : "fr_FR" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Wikenva" },

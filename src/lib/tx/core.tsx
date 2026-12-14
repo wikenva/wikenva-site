@@ -7,14 +7,19 @@
 import * as R from "react/jsx-runtime";
 import { useLang } from "@/lib/i18n";
 import en from "./en.json";
+import zh from "./zh.json";
 
-const dict = en as Record<string, string>;
+const dictionaries: Record<string, Record<string, string>> = {
+  en: en as Record<string, string>,
+  zh: zh as Record<string, string>,
+};
 const ATTRS = ["alt", "aria-label", "placeholder", "title"] as const;
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
 
-/** Traduit une chaîne si elle figure au dictionnaire (espaces de bord conservés). */
+/** Traduit une chaîne si elle figure au dictionnaire de la langue choisie. */
 export function translate(s: string, lang: string): string {
-  if (lang !== "en") return s;
+  const dict = dictionaries[lang];
+  if (!dict) return s;
   const key = norm(s);
   const hit = dict[key];
   if (!hit) return s;
@@ -22,7 +27,8 @@ export function translate(s: string, lang: string): string {
   const trail = /\s$/.test(s) ? " " : "";
   return lead + hit + trail;
 }
-const has = (s: unknown): s is string => typeof s === "string" && norm(s) in dict;
+const has = (s: unknown): s is string =>
+  typeof s === "string" && (norm(s) in dictionaries.en || norm(s) in dictionaries.zh);
 
 function Tx({ s }: { s: string }) {
   const { lang } = useLang();

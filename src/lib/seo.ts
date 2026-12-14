@@ -29,7 +29,7 @@ export function pageHead(
       { property: "og:description", content: desc },
       { property: "og:type", content: "website" },
       { property: "og:url", content: url },
-      { property: "og:locale", content: lang === "en" ? "en_US" : "fr_FR" },
+      { property: "og:locale", content: lang === "en" ? "en_US" : lang === "zh" ? "zh_CN" : "fr_FR" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: fullTitle },
       { name: "twitter:description", content: desc },

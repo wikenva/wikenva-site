@@ -2,13 +2,13 @@ import { useRouteContext, useRouter } from "@tanstack/react-router";
 import { createIsomorphicFn } from "@tanstack/react-start";
 import { getCookie } from "@tanstack/react-start/server";
 
-export type Lang = "fr" | "en";
+export type Lang = "fr" | "en" | "zh";
 /** Texte bilingue. */
 export type Bi = { fr: string; en: string };
 export const LANG_COOKIE = "wikenva_lang";
 
 export function normalizeLang(v: unknown): Lang {
-  return v === "en" ? "en" : "fr";
+  return v === "en" || v === "zh" || v === "fr" ? v : "fr";
 }
 
 /**
@@ -20,7 +20,7 @@ let clientLang: Lang | null = null;
 function readStoredLang(): Lang | null {
   try {
     const v = window.localStorage.getItem(LANG_COOKIE);
-    return v === "en" || v === "fr" ? v : null;
+    return v === "en" || v === "fr" || v === "zh" ? v : null;
   } catch {
     return null;
   }
@@ -28,7 +28,7 @@ function readStoredLang(): Lang | null {
 
 function readCookieLang(): Lang | null {
   const v = document.cookie.match(/(?:^|; )wikenva_lang=([^;]+)/)?.[1];
-  return v === "en" || v === "fr" ? v : null;
+  return v === "en" || v === "fr" || v === "zh" ? v : null;
 }
 
 /** Langue courante : cookie lu côté serveur (SSR) ou navigateur, sans appel réseau. */
@@ -49,7 +49,7 @@ function persistLang(next: Lang) {
   } catch {
     /* stockage indisponible : le choix reste valable pour l'onglet */
   }
-  document.documentElement.lang = next;
+  document.documentElement.lang = next === "zh" ? "zh-Hans" : next;
 }
 
 /**
@@ -63,7 +63,8 @@ export function restoreStoredLang(current: Lang, apply: (l: Lang) => void) {
 }
 
 export function pick(value: Bi | string, lang: Lang): string {
-  return typeof value === "string" ? value : value[lang];
+  if (typeof value === "string") return value;
+  return lang === "en" ? value.en : value.fr;
 }
 
 /** Hook de traduction : t("Texte FR", "English text"), p(bi) pour un objet { fr, en }. */
@@ -72,7 +73,7 @@ export function useLang() {
   const router = useRouter();
   return {
     lang,
-    t: (fr: string, en: string) => (lang === "en" ? en : fr),
+    t: (fr: string, en: string, zh?: string) => (lang === "en" ? en : lang === "zh" ? (zh ?? fr) : fr),
     p: (v: Bi | string) => pick(v, lang),
     setLang: (next: Lang) => {
       persistLang(next);
