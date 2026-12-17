@@ -8,7 +8,7 @@ export const Route = createFileRoute("/campagne")({
   head: ({ match }) =>
     pageHead(
       "Campagne de contribution SidraStart",
-      "Comptes à rebours officiels : fin des candidatures le 10 décembre 2026, clôture de la campagne SidraStart le 24 décembre 2026.",
+      "Comptes à rebours officiels : fin des candidatures le 30 janvier 2027, clôture de la campagne SidraStart le 22 février 2027.",
       "/campagne", match.context.lang,
     ),
   component: () => (

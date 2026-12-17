@@ -45,7 +45,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "Comment contribuer au projet ?",
-    a: "Uniquement depuis la page officielle du projet sur SidraStart, avant le 24 décembre 2026 à 23 h 59 (heure de Porto-Novo). Ne passez jamais par un lien reçu en message privé et ne communiquez jamais votre phrase secrète.",
+    a: "Uniquement depuis la page officielle du projet sur SidraStart, avant le 22 février 2027 à 23 h 59 (heure de Porto-Novo). Ne passez jamais par un lien reçu en message privé et ne communiquez jamais votre phrase secrète.",
   },
   {
     q: "Comment devenir partenaire ?",
@@ -57,10 +57,10 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "Quand se terminent les candidatures au partenariat ?",
-    a: "Le 10 décembre 2026 à 23 h 59, heure de Porto-Novo (UTC+1).",
+    a: "Le 30 janvier 2027 à 23 h 59, heure de Porto-Novo (UTC+1).",
   },
   {
     q: "Quand se termine la campagne de contribution ?",
-    a: "Le 24 décembre 2026 à 23 h 59, heure de Porto-Novo (UTC+1).",
+    a: "Le 22 février 2027 à 23 h 59, heure de Porto-Novo (UTC+1).",
   },
 ];

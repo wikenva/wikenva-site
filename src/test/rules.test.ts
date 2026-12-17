@@ -14,22 +14,22 @@ const base = {
 } as const;
 
 describe("Échéances", () => {
-  it("la fin des candidatures est le 10 décembre 2026 à 23h59 heure de Porto-Novo (22h59 UTC)", () => {
-    expect(new Date(deadlines.partnership.iso).toISOString()).toBe("2026-12-10T22:59:00.000Z");
+  it("la fin des candidatures est le 30 janvier 2027 à 23h59 heure de Porto-Novo (22h59 UTC)", () => {
+    expect(new Date(deadlines.partnership.iso).toISOString()).toBe("2027-01-30T22:59:00.000Z");
   });
 
-  it("la campagne se termine le 24 décembre 2026 à 23h59 heure de Porto-Novo (22h59 UTC)", () => {
-    expect(new Date(deadlines.campaign.iso).toISOString()).toBe("2026-12-24T22:59:00.000Z");
+  it("la campagne se termine le 22 février 2027 à 23h59 heure de Porto-Novo (22h59 UTC)", () => {
+    expect(new Date(deadlines.campaign.iso).toISOString()).toBe("2027-02-22T22:59:00.000Z");
   });
 
   it("le compte à rebours est terminé une fois l'échéance passée", () => {
-    const after = new Date("2026-12-10T23:00:00Z").getTime();
+    const after = new Date("2027-01-30T23:00:00Z").getTime();
     expect(getRemaining(deadlines.partnership.iso, after).ended).toBe(true);
     expect(isPast(deadlines.partnership.iso, after)).toBe(true);
   });
 
   it("calcule jours, heures, minutes et secondes restants", () => {
-    const now = new Date("2026-12-09T21:58:59Z").getTime();
+    const now = new Date("2027-01-29T21:58:59Z").getTime();
     expect(getRemaining(deadlines.partnership.iso, now)).toEqual({
       ended: false,
       days: 1,

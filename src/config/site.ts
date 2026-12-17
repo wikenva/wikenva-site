@@ -80,16 +80,16 @@ export const social: Record<SocialKey, { label: string; url: string }> = {
 export const deadlines = {
   timeZone: "Africa/Porto-Novo",
   partnership: {
-    iso: "2026-12-10T23:59:00+01:00",
+    iso: "2027-01-30T23:59:00+01:00",
     label: "Fin des candidatures au partenariat",
-    dateLabel: "10 décembre 2026 à 23 h 59",
-    text: "Les candidatures au programme de partenariat WIKENVA seront clôturées le 10 décembre 2026.",
+    dateLabel: "30 janvier 2027 à 23 h 59",
+    text: "Les candidatures au programme de partenariat WIKENVA seront clôturées le 30 janvier 2027.",
   },
   campaign: {
-    iso: "2026-12-24T23:59:00+01:00",
+    iso: "2027-02-22T23:59:00+01:00",
     label: "Clôture de la campagne de contribution",
-    dateLabel: "24 décembre 2026 à 23 h 59",
-    text: "La campagne de contribution du projet Digital Marketplace Ebook Halal sur SidraStart prendra fin le 24 décembre 2026.",
+    dateLabel: "22 février 2027 à 23 h 59",
+    text: "La campagne de contribution du projet Digital Marketplace Ebook Halal sur SidraStart prendra fin le 22 février 2027.",
   },
   endedText: "Cette période est terminée.",
 };

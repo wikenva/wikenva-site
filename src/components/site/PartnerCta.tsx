@@ -8,7 +8,7 @@ import { useIsPast } from "@/lib/use-is-past";
 
 export function PartnerCta({
   title = "Prenez part à la construction de WIKENVA.",
-  text = "Le programme de partenariat est ouvert aux contributeurs éligibles jusqu'au 10 décembre 2026. La candidature se fait en quelques minutes, sans création de compte.",
+  text = "Le programme de partenariat est ouvert aux contributeurs éligibles jusqu'au 30 janvier 2027. La candidature se fait en quelques minutes, sans création de compte.",
 }: {
   title?: string;
   text?: string;
