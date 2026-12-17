@@ -34,13 +34,13 @@ export function StickyCta() {
       inert={!visible}
       aria-hidden={!visible}
     >
-      <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-brand/95 p-2 pl-4 shadow-lg backdrop-blur-md">
+      <div className="flex items-center gap-3 rounded-2xl border border-gold/40 bg-ink p-2 pl-4 shadow-lg">
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-gold/90">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-gold">
             Candidatures
           </p>
-          <p className="truncate text-sm font-medium text-white">
-            <DaysLeft iso={deadlines.partnership.iso} /> <span className="text-white/80">jours restants</span>
+          <p className="truncate text-sm font-semibold text-ink-foreground">
+            <DaysLeft iso={deadlines.partnership.iso} /> <span className="font-medium">jours restants</span>
           </p>
         </div>
         <Link
