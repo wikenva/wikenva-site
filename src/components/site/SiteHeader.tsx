@@ -30,7 +30,7 @@ export function SiteHeader() {
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-        <Logo />
+        <Logo compact />
         <nav
           aria-label={t("Navigation principale", "Main navigation")}
           className="hidden items-center gap-0.5 lg:flex"
@@ -76,7 +76,7 @@ export function SiteHeader() {
               <SheetTitle className="sr-only">Menu</SheetTitle>
               <div className="pointer-events-none absolute inset-0 pattern-star opacity-60" />
               <div className="relative mt-2">
-                <Logo />
+                <Logo compact />
               </div>
               <nav
                 aria-label={t("Menu mobile", "Mobile menu")}

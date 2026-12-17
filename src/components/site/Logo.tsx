@@ -19,11 +19,18 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({ className, compact = false }: { className?: string; compact?: boolean }) {
   return (
     <Link to="/" aria-label="WIKENVA — Accueil" className={cn("flex min-w-0 items-center gap-2", className)}>
-      <LogoMark />
-      <span className="font-sans text-[12.5px] font-extrabold leading-none tracking-[0.12em] text-foreground">WIKENVA</span>
+      <LogoMark className={compact ? "h-6" : undefined} />
+      <span
+        className={cn(
+          "font-sans font-extrabold leading-none tracking-[0.12em] text-foreground",
+          compact ? "text-[11px]" : "text-[12.5px]",
+        )}
+      >
+        WIKENVA
+      </span>
     </Link>
   );
 }
