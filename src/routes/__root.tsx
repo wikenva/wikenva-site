@@ -153,7 +153,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   const lang = useRouterState({
-    select: (s) => (s.matches[0]?.context as { lang?: string } | undefined)?.lang ?? "fr",
+    select: (s) => (s.matches[0]?.context as { lang?: string } | undefined)?.lang ?? "en",
   });
   return (
     <html lang={lang}>

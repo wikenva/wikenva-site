@@ -16,7 +16,7 @@ export function pageHead(
   title: Bi | string,
   description: Bi | string,
   path: string,
-  lang: Lang = "fr",
+  lang: Lang = "en",
 ) {
   const fullTitle = `${translate(pick(title, lang), lang)} — WIKENVA`;
   const desc = translate(pick(description, lang), lang);

@@ -8,7 +8,7 @@ export type Bi = { fr: string; en: string };
 export const LANG_COOKIE = "wikenva_lang";
 
 export function normalizeLang(v: unknown): Lang {
-  return v === "en" || v === "zh" || v === "fr" ? v : "fr";
+  return v === "fr" || v === "zh" || v === "en" ? v : "en";
 }
 
 /**
